@@ -22,17 +22,21 @@ document.getElementById("searchBtn").addEventListener("click", () => {
 // Step 2️⃣: Map of weather codes → text descriptions
 // These codes are provided by the Open-Meteo API and represent various weather conditions.
 const weatherDescriptions = {
-  0: "Clear Sky",
-  1: "Mainly Clear",
-  2: "Partly Cloudy",
+  0: "Clear sky",
+  1: "Mainly clear",
+  2: "Partly cloudy",
   3: "Overcast",
   45: "Fog",
-  48: "Depositing Rime Fog",
-  51: "Light Drizzle",
-  61: "Light Rain",
-  71: "Light Snow",
+  48: "Depositing rime fog",
+  51: "Drizzle: Light",
+  61: "Rain: Slight",
+  63: "Rain: Moderate",
+  65: "Rain: Heavy",
+  80: "Rain showers: Slight",
   95: "Thunderstorm",
+  99: "Thunderstorm: Heavy hail",
 };
+
 
 
 // Step 3️⃣: Function to get the coordinates (latitude & longitude) of the entered city
@@ -117,9 +121,9 @@ function displayWeather(weather, city, country) {
 
   // Fill in the data in the respective elements
   cityHeader.textContent = `${city}, ${country}`;
-  temp.textContent = `Temperature: ${weather.temperature}°C`;
-  condition.textContent = `Condition: ${weatherCondition}`;
-  windSpeed.textContent = `Wind Speed: ${weather.windspeed} km/h`;
+  temp.textContent = `🌡 Temperature: ${weather.temperature}°C`;
+  condition.textContent = `💬 Condition: ${weatherCondition}`;
+  windSpeed.textContent = `🍃 Wind Speed: ${weather.windspeed} km/h`;
 }
 
 
